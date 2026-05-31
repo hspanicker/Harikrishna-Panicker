@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tourist Places in India — Beginner's Guide</title>
+  <style>
+    :root{font-family: Arial, Helvetica, sans-serif;color:#222}
+    body{margin:0;padding:0;line-height:1.5;background:#f7f7f9}
+    header{background:#2b6cb0;color:#fff;padding:20px 16px}
+    header h1{margin:0;font-size:1.6rem}
+    .container{max-width:980px;margin:20px auto;padding:0 16px}
+    .controls{display:flex;gap:8px;align-items:center;margin:12px 0}
+    .controls input{flex:1;padding:8px;border-radius:6px;border:1px solid #ccc}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+    .card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+    .card img{width:100%;height:150px;object-fit:cover;display:block}
+    .card .body{padding:12px}
+    .card h3{margin:0 0 8px;font-size:1.05rem}
+    .meta{font-size:0.9rem;color:#555;margin-bottom:8px}
+    .desc{font-size:0.95rem;color:#333}
+    footer{text-align:center;color:#666;padding:16px;font-size:0.9rem}
+    @media (max-width:420px){header h1{font-size:1.25rem}.card img{height:120px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Tourist Places in India — Beginner's Guide</h1>
+      <p style="margin:6px 0 0;opacity:0.9">Short descriptions, locations, best time to visit, and quick links for beginners.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <input id="search" placeholder="Search places by name or location (e.g. Agra, Kerala)..." oninput="filterPlaces()">
+      <select id="filter-season" onchange="filterPlaces()">
+        <option value="all">All seasons</option>
+        <option value="winter">Winter</option>
+        <option value="monsoon">Monsoon</option>
+        <option value="summer">Summer</option>
+      </select>
+    </div>
+
+    <section class="grid" id="places">
+
+      <article class="card" data-name="Taj Mahal" data-location="Agra" data-season="winter">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Taj-Mahal.jpg" alt="Taj Mahal">
+        <div class="body">
+          <h3>Taj Mahal — Agra</h3>
+          <div class="meta">Location: Agra, Uttar Pradesh • Best time: Oct–Mar</div>
+          <div class="desc">An iconic white-marble mausoleum built by Mughal Emperor Shah Jahan in memory of his wife. UNESCO World Heritage site.</div>
+          <p style="margin-top:8px"><a href="https://en.wikipedia.org/wiki/Taj_Mahal" target="_blank">Learn more</a></p>
+        </div>
+      </article>
+
+      <article class="card" data-name="Amer Fort" data-location="Jaipur" data-season="winter">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Amer_Fort_in_Jaipur.jpg" alt="Amer Fort">
+        <div class="body">
+          <h3>Amer Fort — Jaipur</h3>
+          <div class="meta">Location: Jaipur, Rajasthan • Best time: Oct–Mar</div>
+          <div class="desc">A beautiful hilltop fort with ornate architecture, courtyards, and panoramic views of the old city.</div>
+          <p style="margin-top:8px"><a href="https://en.wikipedia.org/wiki/Amer_Fort" target="_blank">Learn more</a></p>
+        </div>
+      </article>
+
+      <article class="card" data-name="Kerala Backwaters" data-location="Kerala" data-season="winter">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Alleppey_boat.jpg" alt="Kerala Backwaters">
+        <div class="body">
+          <h3>Kerala Backwaters</h3>
+          <div class="meta">Location: Kerala • Best time: Oct–Feb</div>
+          <div class="desc">A network of serene canals, rivers and lakes — ideal for houseboat stays and slow travel.</div>
+          <p style="margin-top:8px"><a href="https://en.wikipedia.org/wiki/Backwaters" target="_blank">Learn more</a></p>
+        </div>
+      </article>
+
+      <article class="card" data-name="Goa Beaches" data-location="Goa" data-season="winter">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/37/Anjuna_Beach.jpg" alt="Goa Beach">
+        <div class="body">
+          <h3>Goa — Beaches</h3>
+          <div class="meta">Location: Goa • Best time: Nov–Feb</div>
+          <div class="desc">Famous for sandy beaches, seafood, relaxed vibe, and water sports — great for first-time travellers.</div>
+          <p style="margin-top:8px"><a href="https://en.wikipedia.org/wiki/Goa" target="_blank">Learn more</a></p>
+        </div>
+      </article>
+
+      <article class="card" data-name="Varanasi" data-location="Varanasi" data-season="winter">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/16/Assi_Ghat.jpg" alt="Varanasi Ghats">
+        <div class="body">
+          <h3>Varanasi — Ghats of the Ganges</h3>
+          <div class="meta">Location: Varanasi, Uttar Pradesh • Best time: Oct–Mar</div>
+          <div class="desc">One of the oldest living cities in the world, known for spiritual rituals along the Ganges and lively ghats.</div>
+          <p style="margin-top:8px"><a href="https://en.wikipedia.org/wiki/Varanasi" target="_blank">Learn more</a></p>
+        </div>
+      </article>
+
+      <article class="card" data-name="Leh Ladakh" data-location="Leh" data-season="summer">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/45/Leh_Palace.jpg" alt="Leh Ladakh">
+        <div class="body">
+          <h3>Leh-Ladakh</h3>
+          <div class="meta">Location: Ladakh • Best time: May–Sep</div>
+          <div class="desc">High-altitude deserts with dramatic landscapes, monasteries, trekking routes and motorcycle routes.</div>
+          <p style="margin-top:8px"><a href="https://en.wikipedia.org/wiki/Ladakh" target="_blank">Learn more</a></p>
+        </div>
+      </article>
+
+      <article class="card" data-name="Hampi" data-location="Hampi" data-season="winter">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5b/Hampi_virupaksha_temple.jpg" alt="Hampi">
+        <div class="body">
+          <h3>Hampi — Ruins</h3>
+          <div class="meta">Location: Hampi, Karnataka • Best time: Oct–Feb</div>
+          <div class="desc">Famous for ancient ruins, temples and boulder-strewn landscape — a UNESCO World Heritage site.</div>
+          <p style="margin-top:8px"><a href="https://en.wikipedia.org/wiki/Hampi" target="_blank">Learn more</a></p>
+        </div>
+      </article>
+
+      <article class="card" data-name="Rann of Kutch" data-location="Kutch" data-season="winter">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fe/White_Rann%2C_Kutch.jpg" alt="Rann of Kutch">
+        <div class="body">
+          <h3>Rann of Kutch</h3>
+          <div class="meta">Location: Kutch, Gujarat • Best time: Nov–Feb</div>
+          <div class="desc">A vast seasonal salt marsh known for the Rann Utsav festival, unique landscapes and crafts.</div>
+          <p style="margin-top:8px"><a href="https://en.wikipedia.org/wiki/Rann_of_Kutch" target="_blank">Learn more</a></p>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <footer>
+    Made for beginners • Open-source info • Tip: click "Learn more" for details
+  </footer>
+
+  <script>
+    function filterPlaces(){
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const season = document.getElementById('filter-season').value;
+      const grid = document.getElementById('places');
+      const cards = Array.from(grid.querySelectorAll('.card'));
+      cards.forEach(card=>{
+        const name = card.getAttribute('data-name').toLowerCase();
+        const loc = card.getAttribute('data-location').toLowerCase();
+        const cardSeason = card.getAttribute('data-season') || 'all';
+        const matchesQuery = !q || name.includes(q) || loc.includes(q);
+        const matchesSeason = (season==='all') || (cardSeason===season);
+        card.style.display = (matchesQuery && matchesSeason)?'' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
